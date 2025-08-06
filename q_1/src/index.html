@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VS Code Agent Extension</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div id="chat-container">
+        <div id="message-history"></div>
+        <div id="input-container">
+            <input type="text" id="user-input" placeholder="Type your message here..." />
+            <button id="send-button">Send</button>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function() {
+            const vscode = acquireVsCodeApi();
+
+            $('#send-button').click(function() {
+                const userInput = $('#user-input').val();
+                if (userInput.trim() !== '') {
+                    appendMessage('User', userInput);
+                    vscode.postMessage({ command: 'sendMessage', text: userInput });
+                    $('#user-input').val('');
+                    appendMessage('Agent', 'Typing...');
+                }
+            });
+
+            window.addEventListener('message', event => {
+                const message = event.data;
+                if (message.command === 'receiveMessage') {
+                    $('#message-history').children().last().remove(); // Remove typing indicator
+                    appendMessage('Agent', message.text);
+                }
+            });
+
+            function appendMessage(sender, text) {
+                $('#message-history').append(`<div class="${sender.toLowerCase()}-message"><strong>${sender}:</strong> ${text}</div>`);
+                $('#message-history').scrollTop($('#message-history')[0].scrollHeight);
+            }
+        });
+    </script>
+</body>
+</html>

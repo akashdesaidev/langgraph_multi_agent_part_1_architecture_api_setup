@@ -1,0 +1,40 @@
+{
+  "name": "vs-code-agent-extension",
+  "version": "1.0.0",
+  "description": "An intelligent VS Code extension that mimics Cursor IDE's AI assistant functionality using LangGraph for agent orchestration and state management.",
+  "main": "out/extension.js",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "postinstall": "node ./node_modules/vscode/bin/install"
+  },
+  "keywords": [
+    "vscode",
+    "extension",
+    "langgraph",
+    "ai",
+    "assistant"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "devDependencies": {
+    "@types/node": "^14.14.37",
+    "@types/vscode": "^1.60.0",
+    "typescript": "^4.4.3",
+    "vscode": "^1.60.0"
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "langgraph": "^1.0.0",
+    "dotenv": "^10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/vs-code-agent-extension.git"
+  },
+  "homepage": "https://github.com/yourusername/vs-code-agent-extension#readme"
+}
